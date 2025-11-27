@@ -38,10 +38,6 @@ public class CustomerServiceImpl implements CustomerService {
 
          c.setRegistractionDate(LocalDate.now());
 
-        Random r=new Random();
-        long number=10000000l+r.nextInt(9000000);
-        c.getAccount().setAccNumber("ICIC"+number);
-
         if(c.getFirstName() == null || c.getFirstName().isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"invalid first name");
         }
@@ -64,7 +60,7 @@ public class CustomerServiceImpl implements CustomerService {
                     "ICICIBank";
             CustomerRegistration saveCustomer = customerRepository.save(c);
             gmailSenderService.sendMail(c.getEmail(),Subject,text);
-            AdminRequest request=new AdminRequest(saveCustomer.getFirstName(),saveCustomer.getEmail(),saveCustomer.getMobNo(),saveCustomer.getRegistractionDate(),saveCustomer.getStatus(),"None");
+            AdminRequest request=new AdminRequest(saveCustomer.getFirstName(),saveCustomer.getEmail(),saveCustomer.getMobNo(),saveCustomer.getRegistractionDate(),saveCustomer.getStatus());
             adminRequestRepository.save(request);
             return saveCustomer;
         }

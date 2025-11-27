@@ -25,7 +25,7 @@ public class AdminRequest {
 
     private String status;
 
-    private String action;
+
 
 
     public int getRequestId() {
@@ -76,21 +76,15 @@ public class AdminRequest {
         this.status = status;
     }
 
-    public String getAction() {
-        return action;
-    }
 
-    public void setAction(String action) {
-        this.action = action;
-    }
 
-    public AdminRequest( String custName, String custEmail, String custMob, LocalDate registerDate, String status, String action) {
+    public AdminRequest( String custName, String custEmail, String custMob, LocalDate registerDate, String status) {
         this.custName = custName;
         this.custEmail = custEmail;
         this.custMob = custMob;
         this.registerDate = registerDate;
         this.status = status;
-        this.action = action;
+
     }
 
     public AdminRequest() {
@@ -105,7 +99,7 @@ public class AdminRequest {
                 ", custMob='" + custMob + '\'' +
                 ", registerDate=" + registerDate +
                 ", status='" + status + '\'' +
-                ", action='" + action + '\'' +
+
                 '}';
     }
 }

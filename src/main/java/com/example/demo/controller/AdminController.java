@@ -1,7 +1,6 @@
 package com.example.demo.controller;
 
 import com.example.demo.entity.AdminRequest;
-import com.example.demo.entity.CustomerRegistration;
 import com.example.demo.service.AdminRequestService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -19,7 +18,7 @@ public class AdminController {
 
 
     @GetMapping("/pending")
-    ResponseEntity<?> getAllPendingData(){
+    public ResponseEntity<?> getAllPendingData(){
 
         List<AdminRequest> allPendingData = adminRequestService.getAllPendingData();
 
@@ -32,13 +31,13 @@ public class AdminController {
     }
 
     @PutMapping("/approve/{id}")
-    String approve(@PathVariable int id){
+    public String approve(@PathVariable int id){
         String approved = adminRequestService.approved(id);
        return approved;
     }
 
     @DeleteMapping("/delete/{id}")
-    ResponseEntity<String> rejected(@PathVariable int id){
+   public ResponseEntity<String> rejected(@PathVariable int id){
         String rejected = adminRequestService.rejected(id);
         return  ResponseEntity.ok(rejected);
     }

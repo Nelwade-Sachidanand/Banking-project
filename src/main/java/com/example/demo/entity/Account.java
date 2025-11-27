@@ -11,6 +11,7 @@ public class Account {
     private int accountId;
 
     private String accNumber;
+
     private String accountType;
 
     private double balance;
